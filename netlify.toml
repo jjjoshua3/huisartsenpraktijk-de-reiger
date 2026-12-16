@@ -1,0 +1,14 @@
+# Netlify pakt deze instellingen zelf op als de UI ze niet overschrijft.
+# De UI van dit project stond op publish dist/client; de build vult die map ook.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200

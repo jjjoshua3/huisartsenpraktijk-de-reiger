@@ -1,146 +1,127 @@
 <!DOCTYPE html>
-<html lang="en" class="device-desktop">
+<html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="{{APP_NAME}}" />
-    <title>Add {{APP_NAME}} to your Home Screen</title>
-    <link rel="manifest" href="/__grok/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/__grok/icon-180.png" />
-    <link rel="stylesheet" href="/__grok/install/styles.css" />
-    <script>
-      (function () {
-        var ua = navigator.userAgent || "";
-        var touch = navigator.maxTouchPoints || 0;
-        var isiPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
-        var isiPhone = /iPhone|iPod/.test(ua);
-        var isIOS = isiPhone || isiPad;
-        var isAndroid = /Android/i.test(ua);
-        var isAndroidPhone = isAndroid && /Mobile/i.test(ua);
-        var isAndroidTablet = isAndroid && !/Mobile/i.test(ua);
-        var minSide = Math.min(screen.width || 0, screen.height || 0);
-        var maxSide = Math.max(screen.width || 0, screen.height || 0);
-
-        var type = "desktop";
-        if (isiPhone) type = "phone";
-        else if (isiPad || isAndroidTablet) type = "tablet";
-        else if (isAndroidPhone) type = "phone";
-        else if (touch > 0 && minSide > 0 && minSide <= 500) type = "phone";
-        else if (touch > 0 && minSide > 500 && maxSide <= 1400) type = "tablet";
-
-        var iosMajor = null;
-        var osToken = null;
-        var safariToken = null;
-        var iphoneOs = ua.match(/iPhone OS (\d+)[._]/);
-        var ipadOs = ua.match(/CPU OS (\d+)[._](\d+) like Mac OS X/);
-        var safariVer = ua.match(/Version\/(\d+)[._]/);
-        if (iphoneOs) osToken = parseInt(iphoneOs[1], 10);
-        else if (ipadOs) osToken = parseInt(ipadOs[1], 10);
-        if (isIOS && safariVer) safariToken = parseInt(safariVer[1], 10);
-        if (osToken != null || safariToken != null) {
-          iosMajor = Math.max(osToken || 0, safariToken || 0);
-        }
-
-        var root = document.documentElement;
-        var classes = ["device-" + type];
-        if (iosMajor != null) {
-          root.dataset.ios = String(iosMajor);
-          classes.push(iosMajor >= 27 ? "ios-27-plus" : "ios-below-27");
-        }
-        root.className = classes.join(" ");
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0b1d6b" />
+    <meta name="apple-mobile-web-app-title" content="De Reiger" />
+    <title>Zet Huisartsenpraktijk De Reiger op je beginscherm</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      :root {
+        --paper: #f4f7f2;
+        --ink: #10204a;
+        --pine: #0b1d6b;
+        --lime: #e4f56a;
+        --line: #d5decc;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+      body {
+        font-family: "Familjen Grotesk", "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.45;
+      }
+      .page {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: calc(18px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+      }
+      .powered {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        color: #3c4d72;
+        font-size: 0.85rem;
+      }
+      .powered-brand { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
+      .grok-logo { width: 14px; height: 14px; }
+      .card {
+        margin: 28px auto 0;
+        width: min(420px, 100%);
+        background: #fffcf8;
+        border: 1px solid var(--line);
+        padding: 28px 24px 32px;
+      }
+      .logo { display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto 18px; }
+      h1 { margin: 0; font-size: 1.7rem; line-height: 1.05; letter-spacing: -0.03em; }
+      .lede { margin: 12px 0 0; color: #3c4d72; }
+      .steps { margin: 22px 0 0; display: grid; gap: 12px; }
+      .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 0;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      .num {
+        flex: 0 0 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        background: var(--pine);
+        color: var(--paper);
+        font-weight: 700;
+      }
+      .open {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 22px;
+        padding: 0 18px;
+        background: var(--pine);
+        color: var(--paper);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .bar { display: flex; height: 6px; margin-top: 22px; }
+      .bar span { flex: 1; }
+      .desktop { display: none; }
+      @media (min-width: 900px) {
+        .phone { display: none; }
+        .desktop { display: block; }
+      }
+    </style>
   </head>
   <body>
     <div class="page">
       <header class="powered" aria-label="Powered by Grok">
-        <span class="powered-by">Powered by</span>
+        <span>Powered by</span>
         <span class="powered-brand">
-          <img
-            class="grok-logo"
-            src="/__grok/install/assets/homescreen/logo-grok.svg"
-            width="14"
-            height="14"
-            alt=""
-          />
-          <span class="powered-grok">Grok</span>
+          <img class="grok-logo" src="/__grok/install/assets/homescreen/logo-grok.svg" width="14" height="14" alt="" />
+          <span>Grok</span>
         </span>
       </header>
 
-      <main class="content">
-        <div class="ob" aria-hidden="true">
-          <img
-            class="ob-img ob-phone"
-            src="/__grok/install/assets/homescreen/ob-phone.png"
-            width="338"
-            height="294"
-            alt=""
-          />
-          <img
-            class="ob-img ob-ipad"
-            src="/__grok/install/assets/homescreen/ob-ipad.png"
-            width="634"
-            height="294"
-            alt=""
-          />
+      <main class="card phone">
+        <img class="logo" src="/media/logo-header.png" alt="Huisartsenpraktijk De Reiger" />
+        <h1>Zet De Reiger op je beginscherm</h1>
+        <p class="lede">Dan open je de praktijk als een app: telefoon, portaal en spoed in één tik.</p>
+        <div class="steps">
+          <p class="step"><span class="num">1</span><span>Tik op het deel-icoon in de balk van Safari.</span></p>
+          <p class="step"><span class="num">2</span><span>Kies <strong>Zet op beginscherm</strong>.</span></p>
+          <p class="step"><span class="num">3</span><span>Tik op <strong>Voeg toe</strong>. Het icoon van De Reiger staat daarna bij je apps.</span></p>
         </div>
-
-        <section class="copy">
-          <h1>Add {{APP_NAME}} to your&nbsp;Home&nbsp;Screen</h1>
-
-          <div class="steps">
-            <p class="step step-tap step-ios27">
-              <span class="muted">Tap</span>
-              <span class="glass glass--icon" aria-hidden="true">
-                <img src="/__grok/install/assets/homescreen/glass-puzzle.svg" width="24" height="24" alt="" />
-              </span>
-              <span class="muted loc loc-phone">in the bottom bar, then</span>
-              <span class="muted loc loc-ipad">in the tool bar, then</span>
-              <span class="glass glass--icon" aria-hidden="true">
-                <img src="/__grok/install/assets/homescreen/glass-share.svg" width="24" height="24" alt="" />
-              </span>
-            </p>
-
-            <p class="step step-tap step-ios-legacy">
-              <span class="muted">Tap</span>
-              <span class="glass glass--icon" aria-hidden="true">
-                <img src="/__grok/install/assets/homescreen/glass-share.svg" width="24" height="24" alt="" />
-              </span>
-              <span class="muted loc loc-phone">in the bottom bar</span>
-              <span class="muted loc loc-ipad">in the tool bar</span>
-            </p>
-
-            <p class="step step-select">
-              <span class="muted">Select</span>
-              <span class="add-label">
-                <img
-                  class="plus-icon"
-                  src="/__grok/install/assets/homescreen/plus.svg"
-                  width="16"
-                  height="16"
-                  alt=""
-                />
-                <span class="add-text">Add to Home Screen</span>
-              </span>
-            </p>
-          </div>
-        </section>
+        <div class="bar" aria-hidden="true">
+          <span style="background:#0b1d6b"></span>
+          <span style="background:#e4f56a"></span>
+          <span style="background:#1236c4"></span>
+          <span style="background:#b42318;flex:0 0 48px"></span>
+        </div>
       </main>
 
-      <main class="content content-desktop">
-        <section class="copy">
-          <h1>Open this link on your iPhone&nbsp;or&nbsp;iPad</h1>
-          <p class="desktop-note">
-            This page shows how to add {{APP_NAME}} to an iOS Home Screen.
-          </p>
-          <a class="desktop-open" href="{{APP_URL}}">Open {{APP_NAME}}</a>
-        </section>
+      <main class="card desktop">
+        <img class="logo" src="/media/logo-header.png" alt="Huisartsenpraktijk De Reiger" />
+        <h1>Open deze link op je iPhone of iPad</h1>
+        <p class="lede">Op een computer kun je de site niet op een beginscherm zetten. Open hem op je telefoon en volg daar de stappen.</p>
+        <a class="open" href="{{APP_URL}}">Open Huisartsenpraktijk De Reiger</a>
       </main>
     </div>
   </body>

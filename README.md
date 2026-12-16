@@ -8,3 +8,5 @@ Teksten, teamfoto’s en parkfoto’s komen van [huisartsdereiger.nl](https://hu
 npm run dev
 npm run build
 ```
+
+Netlify: build command `npm run build`, publish directory `dist` (of `dist/client`, die wordt ook gevuld). Zet in de UI de publish-map op `dist` als de deploy blijft klagen.
