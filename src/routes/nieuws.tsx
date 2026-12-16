@@ -10,7 +10,13 @@ export const Route = createFileRoute("/nieuws")({
 
 function Nieuws() {
   return (
-    <Container className="py-12 md:py-16">
+    <>
+      <img
+        src="/media/praktijk/speelweide.jpg"
+        alt="Speelweide in het Wilhelminapark bij Huisartsenpraktijk De Reiger"
+        className="h-56 w-full object-cover object-center md:h-80"
+      />
+      <Container className="py-12 md:py-16">
       <p className="text-lg text-muted">Nieuws</p>
       <h1 className="mt-2 text-4xl font-bold md:text-6xl">Van de praktijk</h1>
       <ul className="mt-10 divide-y divide-line border-y border-line">
@@ -24,6 +30,7 @@ function Nieuws() {
           </li>
         ))}
       </ul>
-    </Container>
+      </Container>
+    </>
   );
 }

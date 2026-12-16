@@ -64,23 +64,6 @@ function Home() {
         </Container>
       </section>
 
-      <section className="grid lg:grid-cols-2" aria-label="Het Wilhelminapark">
-        <figure>
-          <img
-            src="/media/praktijk/interieur-1.jpg"
-            alt="Vijver met fontein in het Wilhelminapark"
-            className="h-72 w-full object-cover lg:h-full lg:min-h-[420px]"
-          />
-        </figure>
-        <figure>
-          <img
-            src="/media/praktijk/speelweide.jpg"
-            alt="Speelweide en bomen bij de praktijk"
-            className="h-72 w-full object-cover lg:h-full lg:min-h-[420px]"
-          />
-        </figure>
-      </section>
-
       <section className="bg-paper" aria-labelledby="helpen">
         <Container className="py-14 md:py-20">
           <h2 id="helpen" className="max-w-3xl text-4xl font-bold md:text-5xl">

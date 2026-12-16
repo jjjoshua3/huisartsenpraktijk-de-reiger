@@ -14,13 +14,24 @@ export const Route = createFileRoute("/praktijk")({
 
 function Praktijk() {
   return (
-    <Container className="py-12 md:py-16">
-      <p className="text-lg text-muted">Praktijkinformatie</p>
-      <h1 className="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Hoe de praktijk werkt</h1>
-      <p className="mt-5 max-w-2xl text-xl">
-        De praktijk is het hele jaar open, ook tijdens de schoolvakanties. Is uw eigen huisarts met vakantie, dan helpt een waarnemer of dokter B. van de Berg.
-      </p>
+    <>
+      <Container className="pt-12 md:pt-16">
+        <p className="text-lg text-muted">Praktijkinformatie</p>
+        <h1 className="mt-2 max-w-3xl text-4xl font-bold md:text-6xl">Hoe de praktijk werkt</h1>
+        <p className="mt-5 max-w-2xl text-xl">
+          De praktijk is het hele jaar open, ook tijdens de schoolvakanties. Is uw eigen huisarts met vakantie, dan helpt een waarnemer of dokter B. van de Berg.
+        </p>
+      </Container>
 
+      <figure className="mt-10">
+        <img
+          src="/media/praktijk/interieur-1.jpg"
+          alt="Vijver met fontein in het Wilhelminapark, om de hoek van de Bloemstraat"
+          className="h-64 w-full object-cover object-center md:h-96"
+        />
+      </figure>
+
+      <Container className="pb-12 md:pb-16">
       <div className="mt-12 grid gap-3 md:grid-cols-2">
         <article id="afspraak" className="bg-surface px-6 py-8 md:px-8">
           <h2 className="text-3xl font-bold">Afspraak maken</h2>
@@ -149,5 +160,6 @@ function Praktijk() {
         </article>
       </section>
     </Container>
+    </>
   );
 }
