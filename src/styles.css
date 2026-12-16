@@ -1,0 +1,121 @@
+@import "@fontsource/familjen-grotesk/latin-400.css";
+@import "@fontsource/familjen-grotesk/latin-500.css";
+@import "@fontsource/familjen-grotesk/latin-600.css";
+@import "@fontsource/familjen-grotesk/latin-700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f7f2;
+  --color-surface: #fffcf8;
+  --color-ink: #10204a;
+  --color-muted: #3c4d72;
+  --color-line: #d5decc;
+  --color-pine: #0b1d6b;
+  --color-pine-deep: #071448;
+  --color-pine-soft: #e6ecfb;
+  --color-mint: #1236c4;
+  --color-mint-soft: #dce6fb;
+  --color-lime: #e4f56a;
+  --color-lime-bright: #9af800;
+  --color-oak: #e7f0c8;
+  --color-oak-deep: #3f6b12;
+  --color-signal: #b42318;
+  --color-signal-deep: #8c1b12;
+  --color-signal-soft: #f8e8e4;
+  --font-sans: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --font-weight-extrabold: 700;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .bg-pine :focus-visible,
+  .bg-pine-deep :focus-visible,
+  .bg-mint :focus-visible,
+  .bg-signal :focus-visible,
+  .bg-signal-deep :focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  ::selection {
+    background: var(--color-pine);
+    color: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 50;
+  transform: translateY(-120%);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0.75rem);
+}
+
+.prose-practice p + p {
+  margin-top: 1rem;
+}
+
+.prose-practice ul {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
